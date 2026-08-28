@@ -67,10 +67,9 @@ export function App() {
     e.preventDefault();
     setIsDragging(false);
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-      setDroppedFiles(Array.from(e.dataTransfer.files));
-      setShowUpload(true);
+      addToast('Demo Mode: Uploading is disabled.', 'error');
     }
-  }, []);
+  }, [addToast]);
 
   // Modals
   const [showCreateFolder, setShowCreateFolder] = useState(false);
@@ -218,7 +217,7 @@ export function App() {
 
       {/* Upload FAB */}
       <button
-        onClick={() => setShowUpload(true)}
+        onClick={() => addToast('Demo Mode: Uploading is disabled.', 'error')}
         className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-primary-500 hover:bg-primary-600 shadow-2xl glow-primary flex items-center justify-center transition-all hover:scale-110"
         title="Upload Media"
       >

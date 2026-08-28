@@ -36,7 +36,7 @@ export const MediaCard = memo(function MediaCard({
   onShare,
   onDownload
 }: MediaCardProps) {
-  const { isManageMode, selectedItems, toggleSelectItem, viewMode } = useStore();
+  const { isManageMode, selectedItems, toggleSelectItem, viewMode, addToast } = useStore();
   const { metadata, isLoading } = useMediaMetadata(item.url, item.type);
   const [isHovered, setIsHovered] = useState(false);
 
@@ -54,7 +54,7 @@ export const MediaCard = memo(function MediaCard({
     if (isManageMode) {
       toggleSelectItem(item.url);
     } else {
-      onOpen(item);
+      addToast('Demo Mode: Viewing and playing media is disabled.', 'error');
     }
   };
 
@@ -131,28 +131,28 @@ export const MediaCard = memo(function MediaCard({
         {(isHovered || isManageMode) && !isFolder && (
           <div className="flex items-center gap-1">
             <button
-              onClick={(e) => { e.stopPropagation(); onDownload(item); }}
+              onClick={(e) => { e.stopPropagation(); addToast('Demo Mode: Downloading is disabled.', 'error'); }}
               className="p-2 rounded-lg bg-dark-700 hover:bg-white hover:text-dark-900 transition-colors"
               title="Download"
             >
               <Download className="w-4 h-4" />
             </button>
             <button
-              onClick={(e) => { e.stopPropagation(); onShare(item); }}
+              onClick={(e) => { e.stopPropagation(); addToast('Demo Mode: Sharing is disabled.', 'error'); }}
               className="p-2 rounded-lg bg-dark-700 hover:bg-primary-500 transition-colors"
               title="Share"
             >
               <Share2 className="w-4 h-4" />
             </button>
             <button
-              onClick={(e) => { e.stopPropagation(); onMove(item); }}
+              onClick={(e) => { e.stopPropagation(); addToast('Demo Mode: Moving is disabled.', 'error'); }}
               className="p-2 rounded-lg bg-dark-700 hover:bg-emerald-500 transition-colors"
               title="Move"
             >
               <FolderInput className="w-4 h-4" />
             </button>
             <button
-              onClick={(e) => { e.stopPropagation(); onDelete(item); }}
+              onClick={(e) => { e.stopPropagation(); addToast('Demo Mode: Deleting is disabled.', 'error'); }}
               className="p-2 rounded-lg bg-dark-700 hover:bg-red-500 transition-colors"
               title="Delete"
             >
@@ -249,28 +249,28 @@ export const MediaCard = memo(function MediaCard({
             className="absolute top-2 right-2 flex flex-col gap-1"
           >
             <button
-              onClick={(e) => { e.stopPropagation(); onDownload(item); }}
+              onClick={(e) => { e.stopPropagation(); addToast('Demo Mode: Downloading is disabled.', 'error'); }}
               className="p-2 rounded-lg bg-dark-900/90 hover:bg-white hover:text-dark-900 backdrop-blur-sm transition-colors"
               title="Download"
             >
               <Download className="w-4 h-4" />
             </button>
             <button
-              onClick={(e) => { e.stopPropagation(); onShare(item); }}
+              onClick={(e) => { e.stopPropagation(); addToast('Demo Mode: Sharing is disabled.', 'error'); }}
               className="p-2 rounded-lg bg-dark-900/90 hover:bg-primary-500 backdrop-blur-sm transition-colors"
               title="Share"
             >
               <Share2 className="w-4 h-4" />
             </button>
             <button
-              onClick={(e) => { e.stopPropagation(); onMove(item); }}
+              onClick={(e) => { e.stopPropagation(); addToast('Demo Mode: Moving is disabled.', 'error'); }}
               className="p-2 rounded-lg bg-dark-900/90 hover:bg-emerald-500 backdrop-blur-sm transition-colors"
               title="Move"
             >
               <FolderInput className="w-4 h-4" />
             </button>
             <button
-              onClick={(e) => { e.stopPropagation(); onDelete(item); }}
+              onClick={(e) => { e.stopPropagation(); addToast('Demo Mode: Deleting is disabled.', 'error'); }}
               className="p-2 rounded-lg bg-dark-900/90 hover:bg-red-500 backdrop-blur-sm transition-colors"
               title="Delete"
             >
